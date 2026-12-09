@@ -1,62 +1,140 @@
 # Agent Skills
 
-个人使用的通用 AI Agent Skills 备份。所有技能遵循 `SKILL.md` + 可选资源目录的通用格式，可在 ZCode、Qoder、Claude Code 等支持 Agent Skills 的客户端中使用。
+30 个通用 Agent Skills 的个人备份，按 `SKILL.md` 约定组织，可用于 ZCode、Qoder、Claude Code 等支持该格式的客户端。
 
-> 本仓库仅为个人备份，技能内容版权归各原作者所有；已保留原目录中的 LICENSE 文件。如果你是作者并希望移除某项内容，请提交 issue。
+[![技能数量](https://img.shields.io/badge/技能数量-30-2f6f4e?style=flat-square)](#技能列表)
+[![格式](https://img.shields.io/badge/格式-SKILL.md-4a5568?style=flat-square)](#目录约定)
+[![许可证](https://img.shields.io/badge/许可证-各技能独立-8a6d3b?style=flat-square)](./NOTICE.md)
+
+[技能列表](#技能列表) · [快速开始](#快速开始) · [安装](#安装) · [更新](#更新) · [许可证与致谢](#许可证与致谢)
+
+## 简介
+
+仓库收录工程流程、Figma 与界面设计、文档写作、演示文稿和 AstrBot 插件开发五类技能。每个技能都是独立目录，入口为 `SKILL.md`，参考文档、脚本和素材按需加载。
+
+用途是跨客户端复用同一套技能：复制或链接到客户端读取的技能目录即可，不需要为每个客户端维护不同副本。仓库约 80 MB，体积主要来自 `ppt-master` 的模板与素材。
+
+## 包含内容
+
+| 类别 | 数量 | 覆盖内容 | 代表技能 |
+| --- | ---: | --- | --- |
+| 工程流程 | 12 | 代码审查、诊断、TDD、需求拆分、issue triage、验证规划 | `code-review`、`tdd`、`triage` |
+| 设计与 Figma | 13 | Figma 读写与 Code Connect、设计系统、动效、图表、UI/UX 检索 | `figma-use`、`ui-ux-pro-max`、`drawio` |
+| 文档与演示 | 2 | README 撰写与审计、可编辑 PPTX 生成 | `readme-authoring`、`ppt-master` |
+| 元技能 | 2 | 技能发现与安装、技能写作规范 | `find-skills`、`writing-great-skills` |
+| 领域开发 | 1 | AstrBot（Star）插件开发、调试与上架 | `astrbot-plugin-creator` |
+
+未收录 ZCode 客户端自带的插件技能（`zcode-guide`、`documents`、`pdf` 等），它们依赖特定客户端机制。
 
 ## 技能列表
 
-| 技能 | 说明 |
+### 工程流程
+
+| 技能 | 用途 |
 | --- | --- |
-| [`astrbot-plugin-creator`](./astrbot-plugin-creator/SKILL.md) | 开发、修改或诊断 AstrBot（Star）插件时使用：metadata.yaml 与目录骨架、Star 生命周期、注册装饰器族与命令/事件/权限过滤器、_conf_schema.json 配置与 i18n、LLM 工具与 Agent、t2i 与 HTML 渲染、插件可视化视图（独立页面 / 消息卡片 / 工作台... |
-| [`code-review`](./code-review/SKILL.md) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding st... |
-| [`deepwork`](./deepwork/SKILL.md) | High-cost orchestrator workflow for large, high-risk, multi-phase coding efforts with meaningful dependencies and review gates. Do not activate for routine m... |
-| [`diagnosing-bugs`](./diagnosing-bugs/SKILL.md) | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. |
-| [`domain-modeling`](./domain-modeling/SKILL.md) | Build and sharpen a project's domain model. Use when the user wants to pin down domain terminology or a ubiquitous language, record an architectural decision... |
-| [`drawio`](./drawio/SKILL.md) | Always use when user asks to create, generate, draw, or design a diagram, flowchart, architecture diagram, ER diagram, sequence diagram, class diagram, netwo... |
-| [`figma-code-connect`](./figma-code-connect/SKILL.md) | Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, Figma component... |
-| [`figma-create-new-file`](./figma-create-new-file/SKILL.md) | **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `create_new_file` tool call. NEVER call `create_new_file` directly without loading this... |
-| [`figma-design-to-code`](./figma-design-to-code/SKILL.md) | **MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user... |
-| [`figma-generate-design`](./figma-generate-design/SKILL.md) | Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figm... |
-| [`figma-generate-diagram`](./figma-generate-diagram/SKILL.md) | MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first.... |
-| [`figma-generate-library`](./figma-generate-library/SKILL.md) | Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, c... |
-| [`figma-implement-motion`](./figma-implement-motion/SKILL.md) | Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions "im... |
-| [`figma-use`](./figma-use/SKILL.md) | **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first.... |
-| [`figma-use-motion`](./figma-use-motion/SKILL.md) | Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load a... |
-| [`figma-use-slides`](./figma-use-slides/SKILL.md) | This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the us... |
-| [`find-skills`](./find-skills/SKILL.md) | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express... |
-| [`frontend-design`](./frontend-design/SKILL.md) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making... |
-| [`grilling`](./grilling/SKILL.md) | Interview the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases. |
-| [`ppt-master`](./ppt-master/SKILL.md) | AI-driven presentation workflow: 生成与编辑可编辑 PPTX、复刻页面、模板填充、品牌/风格工作区与成品增强（来自 hugohe3/ppt-master） |
-| [`readme-authoring`](./readme-authoring/SKILL.md) | 撰写、改写、美化、重构或审计 GitHub README 与仓库首页，包括标题、徽章、多语言、图片、可选模块和仓库元信息。Use when the user asks to write, rewrite, beautify, refactor, audit, or optimize a README or rep... |
-| [`setup-matt-pocock-skills`](./setup-matt-pocock-skills/SKILL.md) | Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the o... |
-| [`simplify`](./simplify/SKILL.md) | Simplifies code for clarity without changing behavior. Use for readability, maintainability, and complexity reduction after behavior is understood. |
-| [`tdd`](./tdd/SKILL.md) | Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests. |
-| [`to-issues`](./to-issues/SKILL.md) | Break a plan, spec, or PRD into independently-grabbable issues on the project issue tracker using tracer-bullet vertical slices. |
-| [`to-prd`](./to-prd/SKILL.md) | Turn the current conversation into a PRD and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed. |
-| [`triage`](./triage/SKILL.md) | Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, and write agent-ready briefs. |
-| [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color palettes, 74 font pairings, 192 product types, 98 UX guidel... |
-| [`verification-planning`](./verification-planning/SKILL.md) | Verification planning for non-trivial coding work. Use before implementing a feature, bug fix, refactor, cross-system change, or high-confidence behavior cha... |
-| [`writing-great-skills`](./writing-great-skills/SKILL.md) | Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable. |
+| [`code-review`](./code-review/SKILL.md) | 从固定基点审查改动，覆盖规范符合度与需求实现情况。 |
+| [`deepwork`](./deepwork/SKILL.md) | 面向大型、高风险、多阶段任务的高成本编排流程，含依赖与评审门禁。 |
+| [`diagnosing-bugs`](./diagnosing-bugs/SKILL.md) | 针对难复现 bug 与性能回退的诊断循环。 |
+| [`domain-modeling`](./domain-modeling/SKILL.md) | 梳理领域术语，维护统一语言与架构决策记录。 |
+| [`grilling`](./grilling/SKILL.md) | 在动手前反复质询方案与设计，压测计划漏洞。 |
+| [`setup-matt-pocock-skills`](./setup-matt-pocock-skills/SKILL.md) | 为仓库配置 issue tracker、triage 标签与领域文档布局。 |
+| [`simplify`](./simplify/SKILL.md) | 在不改变行为的前提下简化代码，提升可读性。 |
+| [`tdd`](./tdd/SKILL.md) | 测试先行的功能开发与缺陷修复流程。 |
+| [`to-issues`](./to-issues/SKILL.md) | 把计划或 PRD 拆成可独立领取的垂直切片 issue。 |
+| [`to-prd`](./to-prd/SKILL.md) | 将当前对话整理为 PRD 并发布到 issue tracker。 |
+| [`triage`](./triage/SKILL.md) | 按状态机处理 issue 与外部 PR，产出可执行的 agent 简报。 |
+| [`verification-planning`](./verification-planning/SKILL.md) | 为跨系统改动制定可执行的验证路径。 |
+
+### 设计与 Figma
+
+| 技能 | 用途 |
+| --- | --- |
+| [`drawio`](./drawio/SKILL.md) | 生成流程图、架构图、ER 图、时序图等 draw.io 图表。 |
+| [`figma-code-connect`](./figma-code-connect/SKILL.md) | 创建与维护 Figma Code Connect 映射文件。 |
+| [`figma-create-new-file`](./figma-create-new-file/SKILL.md) | 调用 `create_new_file` 前必须加载的前置技能。 |
+| [`figma-design-to-code`](./figma-design-to-code/SKILL.md) | 将 Figma 设计实现为代码，`get_design_context` 的前置技能。 |
+| [`figma-generate-design`](./figma-generate-design/SKILL.md) | 把页面或多区块布局转译到 Figma。 |
+| [`figma-generate-diagram`](./figma-generate-diagram/SKILL.md) | 在 Figma 中生成图表，`generate_diagram` 的前置技能。 |
+| [`figma-generate-library`](./figma-generate-library/SKILL.md) | 从代码库搭建或更新设计系统与组件库。 |
+| [`figma-implement-motion`](./figma-implement-motion/SKILL.md) | 将 Figma 动效实现为生产代码。 |
+| [`figma-use`](./figma-use/SKILL.md) | 操作 `use_figma` 工具的基础技能。 |
+| [`figma-use-motion`](./figma-use-motion/SKILL.md) | `use_figma` 的动效、关键帧与时间线上下文。 |
+| [`figma-use-slides`](./figma-use-slides/SKILL.md) | 在 Slides 场景使用 `use_figma`。 |
+| [`frontend-design`](./frontend-design/SKILL.md) | 新界面或改版时的视觉方向、字体与风格指导。 |
+| [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | 可检索的 UI/UX 数据库，含风格、配色、字体、组件与图表建议。 |
+
+### 文档与演示
+
+| 技能 | 用途 |
+| --- | --- |
+| [`ppt-master`](./ppt-master/SKILL.md) | 生成与编辑可编辑 PPTX，支持模板填充、页面复刻与成品增强。 |
+| [`readme-authoring`](./readme-authoring/SKILL.md) | 撰写、改写、美化与审计 README 和仓库首页。 |
+
+### 元技能
+
+| 技能 | 用途 |
+| --- | --- |
+| [`find-skills`](./find-skills/SKILL.md) | 发现并安装适合当前任务的 Agent Skills。 |
+| [`writing-great-skills`](./writing-great-skills/SKILL.md) | 编写和编辑技能时的用词与可预测性指南。 |
+
+### 领域开发
+
+| 技能 | 用途 |
+| --- | --- |
+| [`astrbot-plugin-creator`](./astrbot-plugin-creator/SKILL.md) | AstrBot（Star）插件开发、调试与上架指南。 |
+
+## 快速开始
+
+克隆仓库，把需要的技能目录复制到客户端读取的位置。以 `tdd` 和 Qoder 的用户级目录为例：
+
+```bash
+git clone https://github.com/foorgange/agent-skills.git
+cp -r agent-skills/tdd ~/.qoder/skills/
+```
+
+Windows 下可以用目录联接代替复制，后续 `git pull` 更新会直接生效：
+
+```bat
+git clone https://github.com/foorgange/agent-skills.git D:\agent-skills
+if not exist "%USERPROFILE%\.qoder\skills" mkdir "%USERPROFILE%\.qoder\skills"
+mklink /J "%USERPROFILE%\.qoder\skills\tdd" "D:\agent-skills\tdd"
+```
+
+完成后重启客户端或新开会话，在技能列表或 `/` 菜单中确认；也可以直接让 Agent 列出可用技能。
 
 ## 安装
 
-把需要的技能目录复制到客户端的用户级技能目录，或项目内的技能目录：
-
-| 客户端 | 用户级 | 项目级 |
+| 客户端 | 用户级目录 | 项目级目录 |
 | --- | --- | --- |
 | ZCode | `~/.zcode/skills/` | `.zcode/skills/` |
 | Qoder | `~/.qoder/skills/` | `.qoder/skills/` |
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | 通用 Agent | `~/.agents/skills/` | `.agents/skills/` |
 
-Windows 下也可以用目录联接避免复制，例如：
-
-```bat
-mklink /J %USERPROFILE%\.qoder\skills	dd D:\path	ogent-skills	dd
-```
+技能目录名可以自定义，客户端按 `SKILL.md` frontmatter 中的 `name` 识别技能。
 
 ## 目录约定
 
-- `SKILL.md`：技能入口，frontmatter 中 `name` 与 `description` 必填。
-- `references/`、`scripts/`、`assets/`：按需加载的参考文档、脚本与模板。
+```text
+<skill-name>/
+├── SKILL.md      必填，frontmatter 含 name 与 description
+├── references/   可选，按需读取的参考文档
+├── scripts/      可选，确定性脚本
+└── assets/       可选，模板与素材
+```
+
+`SKILL.md` 的 `description` 决定技能何时被调用，应写清适用场景与触发条件。详细写法参考 `writing-great-skills`。
+
+## 更新
+
+```bash
+git -C agent-skills pull
+```
+
+通过目录联接安装的技能会读取克隆目录中的最新内容；复制安装的技能需要重新复制对应目录。
+
+## 许可证与致谢
+
+本仓库是个人备份，不是这些技能的上游发布仓库。各技能的文字、代码、模板与素材版权归原作者所有；目录中已有的 LICENSE / NOTICE 文件原样保留，其余技能的授权状态请以上游说明为准。详见 [`NOTICE.md`](./NOTICE.md)。
+
+如果某项技能的作者希望更正署名或移除内容，请提交 issue。
