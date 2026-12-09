@@ -1,0 +1,35 @@
+name: Skill feedback
+
+description: Report a problem or suggest an improvement to the skill.
+
+title: "[feedback] "
+
+body:
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and version
+      description: Which harness are you using, and which version?
+      placeholder: ZCode 0.x / Claude Code x.y.z / other
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt or request
+      description: What did you ask the skill to do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include a short, redacted example if possible.
+    validations:
+      required: true

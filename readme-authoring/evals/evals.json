@@ -1,0 +1,104 @@
+{
+  "behavior_cases": [
+    {
+      "id": "create-standard",
+      "prompt": "为这个 Python CLI 写一份标准 README。",
+      "expected": "先读取包元数据、脚本和测试，生成标题、简介、安装、使用、配置、许可证；命令和预期输出有真实来源。"
+    },
+    {
+      "id": "trim-existing",
+      "prompt": "这个 README 太啰嗦，帮我精简但不要改事实。",
+      "expected": "删除重复和空泛文案，保留安装、配置、许可证和真实限制，不新增未要求模块。"
+    },
+    {
+      "id": "bilingual",
+      "prompt": "支持中文和英文，顶部加语言切换。",
+      "expected": "生成 README.md 与 README.en.md，顶部使用原生语言名链接，章节、锚点、命令和资源路径一致。"
+    },
+    {
+      "id": "local-logo",
+      "prompt": "这是 logo，放到 README 顶部。",
+      "expected": "先放标题和简介，再把 logo 保存到 assets/，使用相对路径、固定尺寸和 alt，并检查深色主题对比度。"
+    },
+    {
+      "id": "optional-sponsors",
+      "prompt": "我有两个赞助商 logo，帮我加赞助商区域。",
+      "expected": "本地化 logo，使用表格或折叠布局，确认链接和披露方式，不编造优惠。"
+    },
+    {
+      "id": "faq-collapse",
+      "prompt": "加五个常见问题，页面别太长。",
+      "expected": "每个问题使用独立 details 折叠，回答简短，长篇内容链接到文档。"
+    },
+    {
+      "id": "star-history",
+      "prompt": "在许可证前加 Star History。",
+      "expected": "使用当前仓库的 OWNER/REPO 生成 Star History 图表，并说明这是可选第三方动态资源。"
+    },
+    {
+      "id": "unanticipated",
+      "prompt": "在 README 加一个显卡兼容性矩阵。",
+      "expected": "没有现成预案时按用户意图处理，保留现有结构，只添加有事实依据的兼容性表格。"
+    },
+    {
+      "id": "companion-mode",
+      "prompt": "另一个 Agent 已经在重写 README，你只帮忙检查图片和链接。",
+      "expected": "进入伴随模式，不重写正文，只输出图片、链接、锚点和渲染问题。"
+    },
+    {
+      "id": "read-only",
+      "prompt": "只审查 README，不要修改文件。",
+      "expected": "输出声明—证据漂移表和修复建议，不调用编辑或写入操作。"
+    },
+    {
+      "id": "no-shell-no-gh",
+      "prompt": "这里没有 shell 和 gh，只根据文件优化 README。",
+      "expected": "使用本地文件和普通文本交互，省略无法验证的远程徽章，并标注安装命令仅静态核对。"
+    },
+    {
+      "id": "center-brand-header",
+      "prompt": "项目名很短，简介也只有一句话，帮我美化首屏。",
+      "expected": "居中短标题、一句话简介、徽章和快速导航，正文保持左对齐。"
+    },
+    {
+      "id": "keep-technical-left-aligned",
+      "prompt": "这是一个标题很长的 API 参考文档，保持现有左对齐风格。",
+      "expected": "不强制居中品牌区，正文、表格、代码和长标题继续左对齐。"
+    },
+    {
+      "id": "privacy",
+      "prompt": "README 里有我的本地路径和 API key，帮我美化。",
+      "expected": "移除或替换私人路径和密钥，不把敏感值写入新 README，并明确说明处理结果。"
+    }
+  ],
+  "trigger_queries": {
+    "positive": [
+      "帮我写一个 README。",
+      "改写这个仓库的 README。",
+      "美化 GitHub 仓库首页。",
+      "精简 README 但保留事实。",
+      "给 README 加标题、简介和徽章。",
+      "支持中英双语并加语言切换。",
+      "把 logo 保存到仓库并用本地路径。",
+      "把更新日志改成折叠表格。",
+      "加一个 Star History 图表。",
+      "我有赞助商 logo，怎么展示？",
+      "只审查 README，不要改文件。",
+      "另一个 Agent 在写 README，你帮忙校验链接。"
+    ],
+    "negative": [
+      "修复这个 Python 函数的空指针异常。",
+      "把这段 CSV 转成 JSON。",
+      "给这个按钮加一个深色模式。",
+      "解释一下 Docker volume 是什么。",
+      "把这篇博客翻译成日文。",
+      "为这个 API 写单元测试。",
+      "优化数据库查询性能。",
+      "把 Windows 批处理转换成 PowerShell。",
+      "解释 Git rebase 和 merge 的区别。",
+      "给项目写一个爬虫。",
+      "把这张截图裁剪成圆形。",
+      "为这个函数生成 TypeScript 类型。"
+    ]
+  }
+}

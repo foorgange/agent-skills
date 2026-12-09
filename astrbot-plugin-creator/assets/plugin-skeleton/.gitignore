@@ -1,0 +1,19 @@
+# 运行时数据与本地环境：绝不提交
+data/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 本地配置与日志
+*.log
+config.local.*
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
+
+# Node 依赖（插件带 t2i/前端资源时会用到）
+node_modules/

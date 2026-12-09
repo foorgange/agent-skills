@@ -1,0 +1,40 @@
+# 插件元数据。AstrBot 识别插件依赖本文件，四个必填字段缺一不可。
+name: astrbot_plugin_example # 必填。插件标识符：推荐以 astrbot_plugin_ 开头、全小写、无空格、尽量简短，且必须是合法 Python 标识符（会被当作模块名导入）
+desc: 一句话说明这个插件做什么。 # 必填。支持多行文本与 Markdown
+version: 0.1.0 # 必填。语义化版本，不带 v 前缀；这是插件版本的唯一来源
+author: your-name # 必填。作者命名空间，不要带 /
+repo: https://github.com/your-name/astrbot_plugin_example # 插件仓库地址（上架用 HTTPS GitHub 仓库 URL）
+
+display_name: 示例插件 # 可选。插件市场等场景的展示名，可按 WebUI 语言翻译
+short_desc: 一句话短描述，用于市场卡片。 # 可选。缺省时卡片回退显示 desc
+
+# 可选。市场分类，取值见插件市场分类表（utility / ai_context / entertainment / game /
+# media / productivity / integration / platform_adapter / provider_adapter / other）。
+# 只影响市场索引与筛选，不影响加载。
+category: utility
+
+# 可选。只声明最低版本时写 ">=4.30.0"。注意它是硬门禁：宿主版本不满足时插件被阻止加载
+# 用户没明确要求最低版本时不要写。
+# astrbot_version: ">=4.30.0"
+
+# 可选。声明支持的平台适配器，取值必须是平台适配器注册名的 key。
+# 仅用于插件详情页展示，不参与加载判定；用户没要求时不要写。
+# support_platforms:
+#   - aiocqhttp
+#   - qq_official
+
+# 可选。插件可视化视图。入口文件固定是 views/<name>/index.html，name 只能用字母数字下划线连字符。
+# target 省略或写 plugin_page 表示独立插件页；chat_message / chat_workbench /
+# chat_workbench_with_launcher 由 event.view_result() 打开。独立页面不能声明 actions。
+# views:
+#   - name: settings
+#     target: plugin_page
+#     title: 设置
+#     description: 在面板里打开的参数页
+
+# 可选。个人主页 / 项目主页
+# social_link: https://github.com/your-name
+
+# 可选。市场搜索标签
+tags:
+  - example

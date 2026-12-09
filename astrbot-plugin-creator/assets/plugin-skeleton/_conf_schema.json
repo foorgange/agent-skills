@@ -1,0 +1,44 @@
+{
+  "enable": {
+    "description": "启用插件",
+    "type": "bool",
+    "default": true
+  },
+  "mode": {
+    "description": "回复模式",
+    "type": "string",
+    "default": "echo",
+    "options": ["echo", "silent"],
+    "labels": ["原样回复", "静默"],
+    "subtitles": ["把收到的文本原样回发", "只记录不回复"]
+  },
+  "api_key": {
+    "description": "第三方服务 API Key",
+    "type": "string",
+    "default": "",
+    "secret": true
+  },
+  "targets": {
+    "description": "目标列表",
+    "type": "template_list",
+    "templates": {
+      "default": {
+        "name": "默认模板",
+        "hint": "每一条目标一个条目",
+        "display_item": "title",
+        "items": {
+          "title": {
+            "description": "名称",
+            "type": "string",
+            "default": ""
+          },
+          "threshold": {
+            "description": "阈值",
+            "type": "int",
+            "default": 10
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compile scripts
+        run: python -m py_compile scripts/validate_skill.py scripts/audit_readme.py
+      - name: Validate skill repository
+        run: python scripts/validate_skill.py
+      - name: Audit README files
+        run: |
+          python scripts/audit_readme.py README.md --strict
+          python scripts/audit_readme.py README.en.md --strict
+      - name: Check diff whitespace
+        run: git diff --check
