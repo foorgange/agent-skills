@@ -4,9 +4,9 @@ A personal backup of 30 general-purpose Agent Skills, organized according to the
 
 [简体中文](README.md) | [English](README.en.md)
 
-[![技能数量](https://img.shields.io/badge/技能数量-30-2f6f4e?style=flat-square)](#skill-list)
-[![格式](https://img.shields.io/badge/格式-SKILL.md-4a5568?style=flat-square)](#directory-conventions)
-[![许可证](https://img.shields.io/badge/许可证-各技能独立-8a6d3b?style=flat-square)](./NOTICE.md)
+[![Skill count](https://img.shields.io/badge/Skills-30-2f6f4e?style=flat-square)](#skill-list)
+[![Format](https://img.shields.io/badge/Format-SKILL.md-4a5568?style=flat-square)](#directory-conventions)
+[![License](https://img.shields.io/badge/License-Per%20skill-8a6d3b?style=flat-square)](./NOTICE.md)
 
 [Skill list](#skill-list) · [Quick start](#quick-start) · [Installation](#installation) · [Updating](#updating) · [License and acknowledgements](#license-and-acknowledgements)
 
