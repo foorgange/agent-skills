@@ -2,6 +2,8 @@
 
 30 个通用 Agent Skills 的个人备份，按 `SKILL.md` 约定组织，可用于 ZCode、Qoder、Claude Code 等支持该格式的客户端。
 
+[简体中文](README.md) | [English](README.en.md)
+
 [![技能数量](https://img.shields.io/badge/技能数量-30-2f6f4e?style=flat-square)](#技能列表)
 [![格式](https://img.shields.io/badge/格式-SKILL.md-4a5568?style=flat-square)](#目录约定)
 [![许可证](https://img.shields.io/badge/许可证-各技能独立-8a6d3b?style=flat-square)](./NOTICE.md)
